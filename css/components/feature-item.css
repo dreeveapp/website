@@ -11,11 +11,7 @@
         @apply inline-flex items-center gap-1.5 text-left cursor-pointer transition-colors focus:outline-none;
 
         &::after {
-            @apply content-[''] absolute inset-0 rounded-md;
-        }
-
-        &:focus-visible::after {
-            @apply ring-2 ring-strava-orange;
+            @apply content-[''] absolute inset-0;
         }
     }
 }
