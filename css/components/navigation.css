@@ -35,3 +35,21 @@
         @apply opacity-100 rotate-0 scale-100;
     }
 }
+
+body:has(.hero) > header {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+    transition: background-color 200ms, border-color 200ms;
+
+    @media (width >= 48rem) {
+        position: fixed;
+    }
+
+    .is-at-top &:not(:has(#menu-toggle:checked)) {
+        background-color: transparent;
+        border-color: transparent;
+        backdrop-filter: none;
+    }
+}

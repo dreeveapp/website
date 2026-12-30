@@ -1,0 +1,21 @@
+@layer components {
+    .feature-item {
+        @apply relative py-6 border-t border-gray-200;
+
+        &:hover .feature-item__button {
+            @apply text-strava-orange;
+        }
+    }
+
+    .feature-item__button {
+        @apply inline-flex items-center gap-1.5 text-left cursor-pointer transition-colors focus:outline-none;
+
+        &::after {
+            @apply content-[''] absolute inset-0 rounded-md;
+        }
+
+        &:focus-visible::after {
+            @apply ring-2 ring-strava-orange;
+        }
+    }
+}
