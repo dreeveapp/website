@@ -8,6 +8,11 @@
                bg-strava-orange-soft text-strava-orange;
     }
 
+    .step-badge {
+        @apply shrink-0 inline-flex items-center justify-center size-9 rounded-[9px]
+               bg-strava-orange-soft text-strava-orange text-sm font-bold;
+    }
+
     .inline-link {
         @apply font-semibold text-gray-700 underline decoration-gray-300 underline-offset-2
                hover:text-strava-orange hover:decoration-strava-orange transition-colors;
