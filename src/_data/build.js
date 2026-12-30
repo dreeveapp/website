@@ -11,6 +11,5 @@ module.exports = {
         githubStars: version("assets/js/github-stars.js"),
         mobileMenu: version("assets/js/mobile-menu.js"),
         stickerMap: version("assets/js/sticker-map.js"),
-        stickerPhotoPicker: version("assets/js/sticker-photo-picker.js"),
     },
 };
