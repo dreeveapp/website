@@ -10,6 +10,6 @@ module.exports = {
     jsVersions: {
         githubStars: version("assets/js/github-stars.js"),
         mobileMenu: version("assets/js/mobile-menu.js"),
-        stickerMap: version("assets/js/sticker-map.js"),
+        dreeveMap: version("assets/js/dreeve-map.js"),
     },
 };

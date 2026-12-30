@@ -1,0 +1,39 @@
+---
+title: "Where People Use Dreeve | Dreeve"
+description: "Explore the world map of the cities where people use Dreeve."
+canonical: "https://dreeve.app/map"
+robots: "noindex, follow"
+ogTitle: "Where people use Dreeve"
+ogDescription: "See the cities where people use Dreeve."
+twitterTitle: "Where people use Dreeve"
+twitterDescription: "See the cities where people use Dreeve."
+twitterImage: "https://dreeve.app/assets/og-image.png"
+bodyClass: "h-dvh flex flex-col"
+# Soft launch behind the map feature flag: keep it out of the sitemap.
+eleventyExcludeFromCollections: true
+---
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+
+<main class="relative flex-1 min-h-0">
+    <h1 class="sr-only">Where people use Dreeve</h1>
+    <div id="dreeve-map" class="dreeve-map dreeve-map--full" data-deep-links aria-label="World map of the cities where people use Dreeve">
+        <p class="dreeve-map-placeholder">Loading map…</p>
+    </div>
+    <div class="dreeve-map-card text-center">
+        <p class="text-sm font-semibold text-gray-900">
+            {%- set cityCount = places | length %}
+            {%- set countryCount = places | groupby("country") | length %}
+            <span class="text-strava-orange">{{ cityCount }}</span> {{ "city" if cityCount == 1 else "cities" }} in
+            <span class="text-strava-orange">{{ countryCount }}</span> {{ "country" if countryCount == 1 else "countries" }}
+        </p>
+    </div>
+</main>
+{% endblock %}
+
+{% block footer %}{% endblock %}
+
+{% block scripts %}
+    <script defer src="assets/js/dreeve-map.js?v={{ build.jsVersions.dreeveMap }}"></script>
+{%- endblock %}

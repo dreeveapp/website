@@ -1,25 +1,25 @@
 @layer components {
-    .sticker-map {
+    .dreeve-map {
         @apply relative w-full overflow-hidden bg-gray-50;
     }
 
-    .sticker-map--preview {
+    .dreeve-map--preview {
         @apply h-64 md:h-80 rounded-xl ring-1 ring-gray-200 cursor-pointer;
     }
 
-    .sticker-map--full {
+    .dreeve-map--full {
         @apply h-full;
     }
 
-    .sticker-map-card {
+    .dreeve-map-card {
         @apply absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-xl bg-white/95 p-4 shadow-lg ring-1 ring-gray-200 backdrop-blur;
     }
 
-    .sticker-map-placeholder {
+    .dreeve-map-placeholder {
         @apply absolute inset-0 flex items-center justify-center text-sm text-gray-400;
     }
 
-    .sticker-pin {
+    .dreeve-pin {
         @apply block w-10 h-10 p-0 bg-transparent border-0 cursor-pointer;
 
         span {
@@ -31,7 +31,7 @@
         }
     }
 
-    .sticker-popup {
+    .dreeve-popup {
         .maplibregl-popup-content {
             @apply p-0 rounded-lg overflow-hidden shadow-lg;
         }

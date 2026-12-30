@@ -10,9 +10,9 @@
             if (/^[a-z0-9-]+$/.test(name)) document.documentElement.classList.add(`feature-${name}`);
         }
     </script>
-    <title>Dreeve Stickers Around the Globe | Dreeve</title>
-    <meta name="description" content="Explore the world map of Dreeve stickers. Every pin is a free Dreeve sticker someone stuck somewhere on a ride, run or workout."/>
-    <link rel="canonical" href="https://dreeve.app/sticker-map"/>
+    <title>Where People Use Dreeve | Dreeve</title>
+    <meta name="description" content="Explore the world map of the cities where people use Dreeve."/>
+    <link rel="canonical" href="https://dreeve.app/map"/>
     <meta name="robots" content="noindex, follow"/>
 
     <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/dreeveapp/dreeve/master/public/assets/images/logo.svg"/>
@@ -20,23 +20,23 @@
 
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="Dreeve"/>
-    <meta property="og:title" content="Dreeve stickers around the globe"/>
-    <meta property="og:description" content="Every pin is a Dreeve sticker someone stuck somewhere on a ride, run or workout."/>
-    <meta property="og:url" content="https://dreeve.app/sticker-map"/>
+    <meta property="og:title" content="Where people use Dreeve"/>
+    <meta property="og:description" content="See the cities where people use Dreeve."/>
+    <meta property="og:url" content="https://dreeve.app/map"/>
     <meta property="og:image" content="https://dreeve.app/assets/og-image.png"/>
     <meta property="og:image:type" content="image/png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
     <meta property="og:image:alt" content="Dreeve. Every ride. Every run. Every workout. All yours."/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Dreeve stickers around the globe"/>
-    <meta name="twitter:description" content="Every pin is a Dreeve sticker someone stuck somewhere on a ride, run or workout."/>
+    <meta name="twitter:title" content="Where people use Dreeve"/>
+    <meta name="twitter:description" content="See the cities where people use Dreeve."/>
     <meta name="twitter:image" content="https://dreeve.app/assets/og-image.png"/>
 
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-    <link href="dist/app.min.css?v=2bb325a2" rel="stylesheet"/>
+    <link href="dist/app.min.css?v=e44eb2e5" rel="stylesheet"/>
     <script defer src="https://analytics.robiningelbrecht.be/script.js" data-website-id="38bb383d-32cf-4d59-aaa2-b6eceaa245e2" data-domains="dreeve.app"></script>
 </head>
 <body class="font-sans bg-white text-gray-900 h-dvh flex flex-col">
@@ -106,13 +106,14 @@
     </header>
 
 <main class="relative flex-1 min-h-0">
-    <h1 class="sr-only">Dreeve stickers around the globe</h1>
-    <div id="sticker-map" class="sticker-map sticker-map--full" data-deep-links aria-label="World map of Dreeve stickers">
-        <p class="sticker-map-placeholder">Loading map…</p>
+    <h1 class="sr-only">Where people use Dreeve</h1>
+    <div id="dreeve-map" class="dreeve-map dreeve-map--full" data-deep-links aria-label="World map of the cities where people use Dreeve">
+        <p class="dreeve-map-placeholder">Loading map…</p>
     </div>
-    <div class="sticker-map-card text-center">
+    <div class="dreeve-map-card text-center">
         <p class="text-sm font-semibold text-gray-900">
-            <span class="text-strava-orange">25</span> stickers around the globe
+            <span class="text-strava-orange">0</span> cities in
+            <span class="text-strava-orange">0</span> countries
         </p>
     </div>
 </main>
@@ -120,6 +121,6 @@
     
     <script defer src="assets/js/github-stars.js?v=d171bc3d"></script>
     <script defer src="assets/js/mobile-menu.js?v=3e9dcfd7"></script>
-    <script defer src="assets/js/sticker-map.js?v=c56ddc32"></script>
+    <script defer src="assets/js/dreeve-map.js?v=0ba552da"></script>
 </body>
 </html>
