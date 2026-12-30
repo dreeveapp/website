@@ -7,7 +7,6 @@
 @import "./components/navigation.css";
 @import "./components/typography.css";
 @import "./components/dreeve-map.css";
-@import "./components/feature-flags.css";
 
 @source "../src/**/*.njk";
 

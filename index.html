@@ -4,12 +4,6 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <script>
-        // Feature flags come only from the URL: ?feature=a&feature=b adds feature-a and feature-b classes to <html>.
-        for (const name of new URLSearchParams(location.search).getAll('feature')) {
-            if (/^[a-z0-9-]+$/.test(name)) document.documentElement.classList.add(`feature-${name}`);
-        }
-    </script>
     <title>Dreeve - Self-hosted, open-source dashboard for your sports and fitness data</title>
     <meta name="description" content="Dreeve is a free, open-source, self-hosted dashboard that turns every workout into beautiful charts, deep insights and stats that actually make sense, all on a server you control."/>
     <link rel="canonical" href="https://dreeve.app/"/>
@@ -32,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-    <link href="dist/app.min.css?v=e44eb2e5" rel="stylesheet"/>
+    <link href="dist/app.min.css?v=e20343c2" rel="stylesheet"/>
     <script defer src="https://analytics.robiningelbrecht.be/script.js" data-website-id="38bb383d-32cf-4d59-aaa2-b6eceaa245e2" data-domains="dreeve.app"></script>
     <script>
         (() => {
@@ -448,7 +442,7 @@ $ <span class="text-orange-400">docker</span> compose up
                         <li><a href="https://hub.docker.com/r/robiningelbrecht/dreeve" target="_blank" rel="noopener" class="footer-link">Docker Hub</a></li>
                         <li><a href="https://github.com/dreeveapp/dreeve/pkgs/container/dreeve" target="_blank" rel="noopener" class="footer-link">GitHub Container Registry</a></li>
                         <li><a href="/strava-alternative" class="footer-link">Strava alternative</a></li>
-                        <li data-feature="map"><a href="/map?feature=map" class="footer-link">Dreeve map</a></li>
+                        <li><a href="/map" class="footer-link">Dreeve map</a></li>
                     </ul>
                 </div>
                 <div>

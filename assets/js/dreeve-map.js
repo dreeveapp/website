@@ -20,7 +20,6 @@ class DreeveMap {
         this.features = new Map();
         this.markers = new Map();
         this.shown = new Set();
-        this.dateFormat = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
 
         if (preview) {
             container.addEventListener('click', (event) => {
@@ -102,6 +101,7 @@ class DreeveMap {
             cluster: true,
             clusterRadius: 50,
             clusterMaxZoom: DreeveMap.CLUSTER_MAX_ZOOM,
+            clusterProperties: { total: ['+', ['get', 'count']] },
         });
         this.map.addLayer({
             id: 'place-clusters',
@@ -110,7 +110,7 @@ class DreeveMap {
             filter: ['has', 'point_count'],
             paint: {
                 'circle-color': DreeveMap.ORANGE,
-                'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 50, 26],
+                'circle-radius': ['step', ['get', 'total'], 16, 10, 20, 50, 26],
                 'circle-stroke-width': 3,
                 'circle-stroke-color': '#ffffff',
             },
@@ -121,9 +121,10 @@ class DreeveMap {
             source: 'places',
             filter: ['has', 'point_count'],
             layout: {
-                'text-field': ['get', 'point_count_abbreviated'],
+                'text-field': ['to-string', ['get', 'total']],
                 'text-font': ['Noto Sans Bold'],
                 'text-size': 13,
+                'text-allow-overlap': true,
             },
             paint: { 'text-color': '#ffffff' },
         });
@@ -164,18 +165,22 @@ class DreeveMap {
     }
 
     createMarker(feature) {
-        const { id, place, photo } = feature.properties;
+        const { id, city, country, count } = feature.properties;
         const pin = document.createElement(this.preview ? 'a' : 'button');
         if (this.preview) {
             pin.href = `${this.mapUrl}#${encodeURIComponent(id)}`;
         } else {
             pin.type = 'button';
+            // The marker already toggles its popup on keypress; the button's own click would close it again.
+            for (const type of ['keypress', 'keyup']) {
+                pin.addEventListener(type, (event) => event.preventDefault());
+            }
         }
         pin.className = 'dreeve-pin';
-        const thumbnail = document.createElement('span');
-        thumbnail.style.backgroundImage = `url("${photo}")`;
-        pin.appendChild(thumbnail);
-        pin.setAttribute('aria-label', `Dreeve in ${place}`);
+        const badge = document.createElement('span');
+        badge.textContent = count;
+        pin.appendChild(badge);
+        pin.setAttribute('aria-label', `${city}, ${country}: ${this.peopleLabel(count)}`);
 
         const marker = new maplibregl.Marker({ element: pin }).setLngLat(feature.geometry.coordinates);
         if (!this.preview) marker.setPopup(this.createPopup(feature));
@@ -183,24 +188,21 @@ class DreeveMap {
         return marker;
     }
 
+    peopleLabel(count) {
+        return count === 1 ? '1 person' : `${count} people`;
+    }
+
     createPopup(feature) {
-        const { id, place, date, photo } = feature.properties;
-        const figure = document.createElement('figure');
-        const img = document.createElement('img');
-        img.src = photo;
-        img.alt = `Dreeve in ${place}`;
-        img.loading = 'lazy';
-        const caption = document.createElement('figcaption');
+        const { id, city, country } = feature.properties;
+        const content = document.createElement('div');
         const title = document.createElement('strong');
-        title.textContent = place;
-        const time = document.createElement('time');
-        time.dateTime = date;
-        time.textContent = this.dateFormat.format(new Date(date));
-        caption.append(title, time);
-        figure.append(img, caption);
+        title.textContent = city;
+        const region = document.createElement('span');
+        region.textContent = country;
+        content.append(title, region);
 
         const popup = new maplibregl.Popup({ offset: 24, maxWidth: 'none', closeButton: false, className: 'dreeve-popup' })
-            .setDOMContent(figure);
+            .setDOMContent(content);
         popup.on('open', () => {
             requestAnimationFrame(() => this.panPopupIntoView(popup));
             if (this.deepLinks) history.replaceState(null, '', `#${encodeURIComponent(id)}`);
