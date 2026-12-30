@@ -1,6 +1,6 @@
 @layer components {
     .hero__stage {
-        @apply relative h-[900px] md:h-[clamp(797px,52vw,1100px)];
+        @apply relative h-[800px] md:h-[clamp(797px,52vw,1100px)];
     }
 
     .hero__map {

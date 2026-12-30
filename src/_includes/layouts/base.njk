@@ -29,7 +29,7 @@
     <meta property="og:image:type" content="image/png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
-    <meta property="og:image:alt" content="Dreeve logo"/>
+    <meta property="og:image:alt" content="Dreeve. Every ride. Every run. Every workout. All yours."/>
     <meta name="twitter:card" content="summary_large_image"/>
     {%- if twitterTitle %}
     <meta name="twitter:title" content="{{ twitterTitle }}"/>
@@ -62,6 +62,7 @@
     {%- block content %}{% endblock %}
     {% block footer %}{% set footerHtml %}{% include "partials/footer.njk" %}{% endset %}{{ footerHtml | trim | safe }}{% endblock %}
     <script defer src="assets/js/github-stars.js?v={{ build.jsVersions.githubStars }}"></script>
+    <script defer src="assets/js/mobile-menu.js?v={{ build.jsVersions.mobileMenu }}"></script>
     {%- block scripts %}{% endblock %}
 </body>
 </html>
