@@ -1,7 +1,7 @@
 @layer components {
     .btn {
         @apply inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-semibold
-               transition-all duration-150 hover:-translate-y-0.5 active:translate-y-0;
+               transition duration-150 active:scale-98;
     }
 
     .btn-primary {
@@ -25,11 +25,12 @@
     }
 
     .btn-nav {
-        @apply items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold;
+        @apply items-center gap-2 rounded-md px-3 py-2 text-xs font-semibold
+               transition duration-150 active:scale-98;
     }
 
     .btn-coffee {
-        @apply text-gray-900 bg-[#FFDD00] hover:bg-[#FFD500] transition;
+        @apply text-gray-900 bg-[#FFDD00] hover:bg-[#FFD500];
     }
 
     .btn-nav-dark {
