@@ -2,7 +2,7 @@
 import GitHubIcon from './GitHubIcon.astro';
 import site from '../data/site.json';
 ---
-<header class="md:sticky md:top-0 md:z-50 border-b border-gray-200/70 bg-white/85 backdrop-blur">
+<header class="sticky top-0 z-50 border-b border-gray-200/70 bg-white/85 backdrop-blur">
         <input type="checkbox" id="menu-toggle" class="peer hidden" aria-hidden="true">
         <nav class="max-w-6xl mx-auto px-4 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-3">
             <div class="flex items-center gap-10 min-w-0">
@@ -42,7 +42,7 @@ import site from '../data/site.json';
                 </label>
             </div>
         </nav>
-        <div class="hidden max-md:peer-checked:block border-t border-gray-200 bg-white">
+        <div class="hidden max-md:peer-checked:block absolute inset-x-0 top-full max-h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain border-y border-gray-200 bg-white">
             <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col text-sm">
                 <a href="/#features" class="mobile-nav-link">Features</a>
                 <a href="/#install" class="mobile-nav-link">Install</a>
