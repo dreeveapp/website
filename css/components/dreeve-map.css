@@ -19,6 +19,10 @@
         @apply absolute inset-0 flex items-center justify-center text-sm text-gray-400;
     }
 
+    .dreeve-map-reset svg {
+        @apply mx-auto size-[18px] text-gray-800;
+    }
+
     .dreeve-pin {
         @apply block w-9 h-9 p-0 bg-transparent border-0 cursor-pointer;
 

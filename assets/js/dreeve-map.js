@@ -2,6 +2,7 @@ class DreeveMap {
     static MAPLIBRE_URL = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
     static STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
     static ORANGE = '#F26822';
+    static WORLD_VIEW = { center: [10, 30], zoom: 1.2 };
     static CLUSTER_MAX_ZOOM = 12;
     static DEEP_LINK_ZOOM = 9;
 
@@ -76,12 +77,12 @@ class DreeveMap {
         this.map = new maplibregl.Map({
             container: this.container,
             style: DreeveMap.STYLE_URL,
-            center: [10, 30],
-            zoom: 1.2,
+            ...DreeveMap.WORLD_VIEW,
             interactive: !this.preview,
         });
         if (!this.preview) {
             this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+            this.map.addControl(this.createResetControl());
         }
         this.map.on('style.load', () => this.map.setProjection({ type: 'globe' }));
         this.map.on('load', () => {
@@ -89,6 +90,26 @@ class DreeveMap {
             this.addPlaces(data);
             if (this.deepLinks) this.initDeepLinks();
         });
+    }
+
+    createResetControl() {
+        const group = document.createElement('div');
+        group.className = 'maplibregl-ctrl maplibregl-ctrl-group';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'dreeve-map-reset';
+        button.title = 'Reset to world view';
+        button.setAttribute('aria-label', button.title);
+        button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>';
+        button.addEventListener('click', () => this.resetView());
+        group.appendChild(button);
+
+        return { onAdd: () => group, onRemove: () => group.remove() };
+    }
+
+    resetView() {
+        this.openingId = null;
+        this.map.flyTo({ ...DreeveMap.WORLD_VIEW, bearing: 0, pitch: 0, essential: true });
     }
 
     addPlaces(data) {
@@ -200,11 +221,13 @@ class DreeveMap {
         const feature = this.features.get(id);
         if (!feature) return;
 
+        this.openingId = id;
         // Try a regional zoom first; if the place is still inside a cluster there,
         // go past clusterMaxZoom where every place has its own marker.
         for (const zoom of [DreeveMap.DEEP_LINK_ZOOM, DreeveMap.CLUSTER_MAX_ZOOM + 1]) {
             await this.flyTo(feature.geometry.coordinates, Math.max(zoom, this.map.getZoom()));
-            if (this.shown.has(id)) break;
+            // Stop when another place was opened or the view was reset in the meantime.
+            if (this.openingId !== id || this.shown.has(id)) break;
         }
     }
 
