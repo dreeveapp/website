@@ -8,7 +8,7 @@
 @import "./components/typography.css";
 @import "./components/dreeve-map.css";
 
-@source "../src/**/*.njk";
+@source "../**/*.astro";
 
 @theme {
     --color-strava-orange: #F26822;

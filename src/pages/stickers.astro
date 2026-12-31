@@ -1,0 +1,31 @@
+---
+import site from '../data/site.json';
+import Base from '../layouts/Base.astro';
+---
+<Base
+    title="Free Dreeve Stickers Have Ended | Dreeve"
+    description="Free Dreeve stickers have ended. Thanks to everyone who asked for one."
+    canonical="https://dreeve.app/stickers"
+    robots="noindex, follow"
+    ogTitle="Free Dreeve stickers have ended"
+    ogDescription="Free Dreeve stickers have ended. Thanks to everyone who asked for one."
+    twitterTitle="Free Dreeve stickers have ended"
+    twitterDescription="Free Dreeve stickers have ended. Thanks to everyone who asked for one."
+    twitterImage="https://dreeve.app/assets/og-image.png"
+>
+<main>
+    <section class="bg-white max-w-6xl mx-auto px-4 sm:px-5 pt-10 pb-14 md:pt-14 md:pb-20">
+        <div class="max-w-3xl mx-auto text-center">
+            <h1 class="text-[1.75rem] sm:text-3xl md:text-4xl font-black text-gray-900 leading-[1.1] tracking-tight max-w-4xl mx-auto">
+                Free <span class="text-strava-orange">stickers</span> have ended
+            </h1>
+            <p class="mt-4 text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                Thanks to everyone who asked for one.
+                Head back to the <a href="/" class="inline-link">homepage</a>
+                or come say hi on <a href={site.discordUrl} target="_blank" rel="noopener" class="inline-link">Discord</a>.
+                You can still <a href="/add-your-city" class="inline-link">put your city on the map</a>.
+            </p>
+        </div>
+    </section>
+</main>
+</Base>
