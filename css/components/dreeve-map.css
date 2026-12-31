@@ -37,14 +37,14 @@
     }
 
     .dreeve-pin {
-        @apply block w-9 h-9 p-0 bg-transparent border-0 cursor-pointer;
+        @apply flex size-9 items-center justify-center p-0 bg-transparent border-0 cursor-pointer;
 
         span {
-            @apply flex w-full h-full items-center justify-center rounded-full border-[3px] border-strava-orange bg-white text-[13px] font-bold text-strava-orange shadow-md origin-center transition-[scale];
+            @apply block size-5 rounded-full border-[3px] border-white bg-strava-orange shadow-md transition-[scale];
         }
 
         &:hover span {
-            @apply scale-110;
+            @apply scale-125;
         }
     }
 }

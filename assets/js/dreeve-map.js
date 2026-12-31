@@ -121,7 +121,6 @@ class DreeveMap {
             cluster: true,
             clusterRadius: 50,
             clusterMaxZoom: DreeveMap.CLUSTER_MAX_ZOOM,
-            clusterProperties: { total: ['+', ['get', 'count']] },
         });
         this.map.addLayer({
             id: 'place-clusters',
@@ -130,7 +129,7 @@ class DreeveMap {
             filter: ['has', 'point_count'],
             paint: {
                 'circle-color': DreeveMap.ORANGE,
-                'circle-radius': ['step', ['get', 'total'], 16, 10, 20, 50, 26],
+                'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 50, 26],
                 'circle-stroke-width': 3,
                 'circle-stroke-color': '#ffffff',
             },
@@ -141,7 +140,7 @@ class DreeveMap {
             source: 'places',
             filter: ['has', 'point_count'],
             layout: {
-                'text-field': ['to-string', ['get', 'total']],
+                'text-field': ['to-string', ['get', 'point_count']],
                 'text-font': ['Noto Sans Bold'],
                 'text-size': 13,
                 'text-allow-overlap': true,
@@ -153,7 +152,7 @@ class DreeveMap {
             this.map.on('click', 'place-clusters', async (event) => {
                 const [cluster] = event.features;
                 const zoom = await this.map.getSource('places').getClusterExpansionZoom(cluster.properties.cluster_id);
-                this.map.easeTo({ center: cluster.geometry.coordinates, zoom });
+                this.map.easeTo({ center: cluster.geometry.coordinates, zoom, essential: true });
             });
             this.map.on('mouseenter', 'place-clusters', () => { this.map.getCanvas().style.cursor = 'pointer'; });
             this.map.on('mouseleave', 'place-clusters', () => { this.map.getCanvas().style.cursor = ''; });
@@ -194,9 +193,7 @@ class DreeveMap {
             pin.addEventListener('click', () => this.openPlace(id));
         }
         pin.className = 'dreeve-pin';
-        const badge = document.createElement('span');
-        badge.textContent = count;
-        pin.appendChild(badge);
+        pin.appendChild(document.createElement('span'));
         pin.setAttribute('aria-label', `${city}, ${country}: ${this.peopleLabel(count)}`);
 
         return new maplibregl.Marker({ element: pin }).setLngLat(feature.geometry.coordinates);
