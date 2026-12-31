@@ -20,12 +20,10 @@ bodyClass: "h-dvh flex flex-col"
         <p class="dreeve-map-placeholder">Loading map…</p>
     </div>
     <div class="dreeve-map-card text-center">
-        <p class="text-sm font-semibold text-gray-900">
-            {%- set cityCount = places | length %}
-            {%- set countryCount = places | groupby("country") | length %}
-            <span class="text-strava-orange">{{ cityCount }}</span> {{ "city" if cityCount == 1 else "cities" }} in
-            <span class="text-strava-orange">{{ countryCount }}</span> {{ "country" if countryCount == 1 else "countries" }}
+        <p class="font-bold text-gray-900">
+            Dreeve is used on <span class="text-strava-orange">{{ reach.continentCount }} continents</span>
         </p>
+        <p class="mt-0.5 text-sm text-gray-600">{{ reach.cityCount }} cities &middot; {{ reach.countryCount }} countries</p>
         <a href="/add-your-city" class="btn btn-primary mt-3 px-4 py-2">Put your city on the map</a>
     </div>
 </main>

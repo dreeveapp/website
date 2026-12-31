@@ -1,0 +1,23 @@
+{
+    "Australia": { "continent": "Oceania" },
+    "Austria": { "continent": "Europe" },
+    "Belgium": { "continent": "Europe" },
+    "Brazil": { "continent": "South America" },
+    "Canada": { "continent": "North America" },
+    "China": { "continent": "Asia" },
+    "France": { "continent": "Europe" },
+    "Germany": { "continent": "Europe" },
+    "India": { "continent": "Asia" },
+    "Indonesia": { "continent": "Asia" },
+    "Italy": { "continent": "Europe" },
+    "Malaysia": { "continent": "Asia" },
+    "Netherlands": { "continent": "Europe" },
+    "New Zealand": { "continent": "Oceania" },
+    "Portugal": { "continent": "Europe" },
+    "Romania": { "continent": "Europe" },
+    "Slovakia": { "continent": "Europe" },
+    "Spain": { "continent": "Europe" },
+    "Sweden": { "continent": "Europe" },
+    "United Kingdom": { "continent": "Europe" },
+    "United States": { "continent": "North America" }
+}
