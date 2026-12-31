@@ -46,5 +46,10 @@
         &:hover span {
             @apply scale-125;
         }
+
+        /* On the far side of the globe. */
+        &.maplibregl-marker-covered {
+            @apply invisible;
+        }
     }
 }
