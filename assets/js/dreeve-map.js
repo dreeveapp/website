@@ -163,11 +163,12 @@ class DreeveMap {
 
     createMarker(feature) {
         const { id, city, country, count } = feature.properties;
-        const pin = document.createElement(this.preview ? 'a' : 'div');
+        const pin = document.createElement(this.preview ? 'a' : 'button');
         if (this.preview) {
             pin.href = `${this.mapUrl}#${encodeURIComponent(id)}`;
         } else {
-            pin.setAttribute('role', 'img');
+            pin.type = 'button';
+            pin.addEventListener('click', () => this.openPlace(id));
         }
         pin.className = 'dreeve-pin';
         const badge = document.createElement('span');
