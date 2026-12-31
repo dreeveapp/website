@@ -1,18 +1,17 @@
 ---
-title: "Tell Us Where You Use Dreeve | Dreeve"
-description: "We're building a map of where Dreeve is used. Tell us your city and country to put it on the map."
-canonical: "https://dreeve.app/add-your-city"
-robots: "index, follow, max-image-preview:large"
-ogTitle: "Tell us where you use Dreeve"
-ogDescription: "Put your city on the map of where Dreeve is used."
-twitterTitle: "Tell us where you use Dreeve"
-twitterDescription: "Put your city on the map of where Dreeve is used."
-twitterImage: "https://dreeve.app/assets/og-image.png"
+import Base from '../layouts/Base.astro';
 ---
-{% extends "layouts/base.njk" %}
-
-{% block content %}
-
+<Base
+    title="Tell Us Where You Use Dreeve | Dreeve"
+    description="We're building a map of where Dreeve is used. Tell us your city and country to put it on the map."
+    canonical="https://dreeve.app/add-your-city"
+    robots="index, follow, max-image-preview:large"
+    ogTitle="Tell us where you use Dreeve"
+    ogDescription="Put your city on the map of where Dreeve is used."
+    twitterTitle="Tell us where you use Dreeve"
+    twitterDescription="Put your city on the map of where Dreeve is used."
+    twitterImage="https://dreeve.app/assets/og-image.png"
+>
 <main>
     <section class="bg-white max-w-6xl mx-auto px-4 sm:px-5 pt-10 pb-14 md:pt-14 md:pb-20">
         <div class="max-w-3xl mx-auto text-center">
@@ -45,9 +44,8 @@ twitterImage: "https://dreeve.app/assets/og-image.png"
         </div>
     </section>
 </main>
-{% endblock %}
-
-{% block scripts %}
-    <script async src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script>
-    <script defer src="assets/js/dreeve-map.js?v={{ build.jsVersions.dreeveMap }}"></script>
-{%- endblock %}
+<script is:inline async src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script>
+<script>
+    import '../scripts/dreeve-map.js';
+</script>
+</Base>

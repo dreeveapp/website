@@ -9,7 +9,7 @@ class DreeveMap {
     static COUNTRY_MAX_ZOOM = 5;
 
     constructor(container, {
-        dataUrl = 'places.geojson',
+        dataUrl = '/places.geojson',
         mapUrl = '/map',
         preview = false,
         lazy = false,
