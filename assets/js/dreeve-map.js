@@ -2,7 +2,8 @@ class DreeveMap {
     static MAPLIBRE_URL = 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl';
     static STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
     static ORANGE = '#F26822';
-    static WORLD_VIEW = { center: [10, 30], zoom: 1.2 };
+    static WORLD_CENTER = [-35, 35];
+    static WORLD_MIN_ZOOM = 1.2;
     static CLUSTER_MAX_ZOOM = 12;
     static DEEP_LINK_ZOOM = 9;
     static COUNTRY_MAX_ZOOM = 5;
@@ -78,7 +79,7 @@ class DreeveMap {
         this.map = new maplibregl.Map({
             container: this.container,
             style: DreeveMap.STYLE_URL,
-            ...DreeveMap.WORLD_VIEW,
+            ...this.worldView(),
             interactive: !this.preview,
         });
         if (!this.preview) {
@@ -109,9 +110,19 @@ class DreeveMap {
         return { onAdd: () => group, onRemove: () => group.remove() };
     }
 
+    worldView() {
+        // At zoom 1.2 the globe is about 360px wide; let it fill 80% of larger screens.
+        const size = Math.min(this.container.clientWidth, this.container.clientHeight) * 0.8;
+
+        return {
+            center: DreeveMap.WORLD_CENTER,
+            zoom: DreeveMap.WORLD_MIN_ZOOM + Math.max(0, Math.log2(size / 360)),
+        };
+    }
+
     resetView() {
         this.openingId = null;
-        this.map.flyTo({ ...DreeveMap.WORLD_VIEW, bearing: 0, pitch: 0, essential: true });
+        this.map.flyTo({ ...this.worldView(), bearing: 0, pitch: 0, essential: true });
     }
 
     addPlaces(data) {
