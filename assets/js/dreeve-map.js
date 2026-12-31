@@ -5,6 +5,7 @@ class DreeveMap {
     static WORLD_VIEW = { center: [10, 30], zoom: 1.2 };
     static CLUSTER_MAX_ZOOM = 12;
     static DEEP_LINK_ZOOM = 9;
+    static COUNTRY_MAX_ZOOM = 5;
 
     constructor(container, {
         dataUrl = 'places.geojson',
@@ -88,6 +89,7 @@ class DreeveMap {
         this.map.on('load', () => {
             this.container.querySelector('.dreeve-map-placeholder')?.remove();
             this.addPlaces(data);
+            if (!this.preview) this.initCountryButtons();
             if (this.deepLinks) this.initDeepLinks();
         });
     }
@@ -202,6 +204,23 @@ class DreeveMap {
 
     peopleLabel(count) {
         return count === 1 ? '1 person' : `${count} people`;
+    }
+
+    initCountryButtons() {
+        for (const button of document.querySelectorAll('[data-map-country]')) {
+            button.addEventListener('click', () => this.showCountry(button.dataset.mapCountry));
+        }
+    }
+
+    showCountry(country) {
+        const bounds = new maplibregl.LngLatBounds();
+        for (const { geometry, properties } of this.features.values()) {
+            if (properties.country === country) bounds.extend(geometry.coordinates);
+        }
+        if (bounds.isEmpty()) return;
+
+        this.openingId = null;
+        this.map.fitBounds(bounds, { padding: 60, maxZoom: DreeveMap.COUNTRY_MAX_ZOOM, essential: true });
     }
 
     initDeepLinks() {

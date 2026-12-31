@@ -19,6 +19,19 @@
         @apply absolute inset-0 flex items-center justify-center text-sm text-gray-400;
     }
 
+    /* One scrolling row on phones, so the card doesn't cover the map. */
+    .dreeve-map-flags {
+        @apply mt-2 flex w-0 min-w-full overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible;
+    }
+
+    .dreeve-map-flag {
+        @apply flex size-7 items-center justify-center rounded-full cursor-pointer transition-[scale] hover:scale-110 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-strava-orange;
+
+        img {
+            @apply size-5 max-w-none rounded-full ring-1 ring-gray-200;
+        }
+    }
+
     .dreeve-map-reset svg {
         @apply mx-auto size-[18px] text-gray-800;
     }

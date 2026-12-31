@@ -24,6 +24,15 @@ bodyClass: "h-dvh flex flex-col"
             Dreeve is used on <span class="text-strava-orange">{{ reach.continentCount }} continents</span>
         </p>
         <p class="mt-0.5 text-sm text-gray-600">{{ reach.cityCount }} cities &middot; {{ reach.countryCount }} countries</p>
+        <ul class="dreeve-map-flags">
+            {%- for country in reach.countries %}
+            <li>
+                <button type="button" class="dreeve-map-flag" data-map-country="{{ country.name }}" title="{{ country.name }}" aria-label="Show {{ country.name }} on the map">
+                    <img src="assets/flags/{{ country.code }}.svg" alt="" width="20" height="20"/>
+                </button>
+            </li>
+            {%- endfor %}
+        </ul>
         <a href="/add-your-city" class="btn btn-primary mt-3 px-4 py-2">Put your city on the map</a>
     </div>
 </main>
