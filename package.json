@@ -1,12 +1,18 @@
 {
   "scripts": {
-    "tailwind": "npx @tailwindcss/cli -i css/app.css -o dist/app.min.css --minify",
-    "build": "npm run tailwind && npx @11ty/eleventy",
-    "dev": "npx @11ty/eleventy --serve"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
-    "@tailwindcss/cli": "^4.3.2",
-    "tailwindcss": "^4.3.2"
-  }
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "type": "module"
 }
