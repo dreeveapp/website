@@ -19,9 +19,9 @@
         @apply absolute inset-0 flex items-center justify-center text-sm text-gray-400;
     }
 
-    /* One scrolling row on phones, so the card doesn't cover the map. */
+    /* Hidden on phones, so the card covers less of the map. */
     .dreeve-map-flags {
-        @apply mt-2 flex w-0 min-w-full overflow-x-auto sm:flex-wrap sm:justify-center sm:overflow-visible;
+        @apply mt-2 hidden w-0 min-w-full flex-wrap justify-center sm:flex;
     }
 
     .dreeve-map-flag {

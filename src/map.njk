@@ -28,7 +28,7 @@ bodyClass: "h-dvh flex flex-col"
             {%- for country in reach.countries %}
             <li>
                 <button type="button" class="dreeve-map-flag" data-map-country="{{ country.name }}" title="{{ country.name }}" aria-label="Show {{ country.name }} on the map">
-                    <img src="assets/flags/{{ country.code }}.svg" alt="" width="20" height="20"/>
+                    <img src="assets/flags/{{ country.code }}.svg" alt="" width="20" height="20" loading="lazy"/>
                 </button>
             </li>
             {%- endfor %}
