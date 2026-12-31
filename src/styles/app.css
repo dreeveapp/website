@@ -7,6 +7,7 @@
 @import "./components/navigation.css";
 @import "./components/typography.css";
 @import "./components/dreeve-map.css";
+@import "./components/sticker-photo-picker.css";
 
 @source "../**/*.astro";
 

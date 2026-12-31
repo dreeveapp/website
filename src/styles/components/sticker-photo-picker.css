@@ -1,0 +1,43 @@
+@layer components {
+    .sticker-picker-map {
+        @apply h-80 md:h-96 rounded-xl ring-1 ring-gray-200;
+    }
+
+    /* MapLibre positions the marker with a transform on this element, so it must not get its own transform or rotate. */
+    .sticker-picker-pin {
+        @apply block w-6 h-8 cursor-grab;
+
+        svg {
+            @apply block drop-shadow-md;
+        }
+    }
+
+    .sticker-picker-readout {
+        @apply mt-4 text-sm text-gray-600;
+    }
+
+    .sticker-picker-row {
+        @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
+    }
+
+    .sticker-picker-coordinates {
+        @apply min-w-0;
+
+        &.is-set {
+            @apply font-semibold text-gray-900 tabular-nums;
+        }
+    }
+
+    /* On mobile the buttons share the full width; from sm up they sit on the right of the coordinates. */
+    .sticker-picker-actions {
+        @apply flex gap-2 sm:shrink-0;
+
+        .btn {
+            @apply flex-1 justify-center sm:flex-none;
+        }
+    }
+
+    .sticker-picker-error {
+        @apply mt-2 text-red-600;
+    }
+}
