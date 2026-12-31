@@ -82,9 +82,6 @@ class DreeveMap {
         });
         if (!this.preview) {
             this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
-            document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape') this.closePopups();
-            });
         }
         this.map.on('style.load', () => this.map.setProjection({ type: 'globe' }));
         this.map.on('load', () => {
@@ -166,15 +163,11 @@ class DreeveMap {
 
     createMarker(feature) {
         const { id, city, country, count } = feature.properties;
-        const pin = document.createElement(this.preview ? 'a' : 'button');
+        const pin = document.createElement(this.preview ? 'a' : 'div');
         if (this.preview) {
             pin.href = `${this.mapUrl}#${encodeURIComponent(id)}`;
         } else {
-            pin.type = 'button';
-            // The marker already toggles its popup on keypress; the button's own click would close it again.
-            for (const type of ['keypress', 'keyup']) {
-                pin.addEventListener(type, (event) => event.preventDefault());
-            }
+            pin.setAttribute('role', 'img');
         }
         pin.className = 'dreeve-pin';
         const badge = document.createElement('span');
@@ -182,60 +175,11 @@ class DreeveMap {
         pin.appendChild(badge);
         pin.setAttribute('aria-label', `${city}, ${country}: ${this.peopleLabel(count)}`);
 
-        const marker = new maplibregl.Marker({ element: pin }).setLngLat(feature.geometry.coordinates);
-        if (!this.preview) marker.setPopup(this.createPopup(feature));
-
-        return marker;
+        return new maplibregl.Marker({ element: pin }).setLngLat(feature.geometry.coordinates);
     }
 
     peopleLabel(count) {
         return count === 1 ? '1 person' : `${count} people`;
-    }
-
-    createPopup(feature) {
-        const { id, city, country } = feature.properties;
-        const content = document.createElement('div');
-        const title = document.createElement('strong');
-        title.textContent = city;
-        const region = document.createElement('span');
-        region.textContent = country;
-        content.append(title, region);
-
-        const popup = new maplibregl.Popup({ offset: 24, maxWidth: 'none', closeButton: false, className: 'dreeve-popup' })
-            .setDOMContent(content);
-        popup.on('open', () => {
-            requestAnimationFrame(() => this.panPopupIntoView(popup));
-            if (this.deepLinks) history.replaceState(null, '', `#${encodeURIComponent(id)}`);
-        });
-        popup.on('close', () => {
-            if (this.deepLinks && this.hashId() === id) {
-                history.replaceState(null, '', window.location.pathname + window.location.search);
-            }
-        });
-
-        return popup;
-    }
-
-    closePopups() {
-        for (const marker of this.markers.values()) {
-            if (marker.getPopup().isOpen()) marker.togglePopup();
-        }
-    }
-
-    panPopupIntoView(popup, padding = 16) {
-        const element = popup.getElement();
-        if (!element) return;
-
-        const box = element.getBoundingClientRect();
-        const bounds = this.container.getBoundingClientRect();
-        const overflow = (start, end, min, max) => {
-            if (start < min + padding) return start - min - padding;
-            if (end > max - padding) return end - max + padding;
-            return 0;
-        };
-        const dx = overflow(box.left, box.right, bounds.left, bounds.right);
-        const dy = overflow(box.top, box.bottom, bounds.top, bounds.bottom);
-        if (dx || dy) this.map.panBy([dx, dy]);
     }
 
     initDeepLinks() {
@@ -261,9 +205,6 @@ class DreeveMap {
             await this.flyTo(feature.geometry.coordinates, Math.max(zoom, this.map.getZoom()));
             if (this.shown.has(id)) break;
         }
-
-        const marker = this.markers.get(id);
-        if (this.shown.has(id) && !marker.getPopup().isOpen()) marker.togglePopup();
     }
 
     flyTo(center, zoom) {
