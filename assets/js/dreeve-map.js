@@ -151,7 +151,9 @@ class DreeveMap {
         if (!this.preview) {
             this.map.on('click', 'place-clusters', async (event) => {
                 const [cluster] = event.features;
-                const zoom = await this.map.getSource('places').getClusterExpansionZoom(cluster.properties.cluster_id);
+                const expansionZoom = await this.map.getSource('places').getClusterExpansionZoom(cluster.properties.cluster_id);
+                // Zoom past the split point: landing exactly on it can leave the cluster whole.
+                const zoom = Math.max(expansionZoom, this.map.getZoom()) + 0.5;
                 this.map.easeTo({ center: cluster.geometry.coordinates, zoom, essential: true });
             });
             this.map.on('mouseenter', 'place-clusters', () => { this.map.getCanvas().style.cursor = 'pointer'; });
