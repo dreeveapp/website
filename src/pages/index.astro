@@ -191,65 +191,90 @@ import Base from '../layouts/Base.astro';
     <div class="max-w-6xl mx-auto px-4 sm:px-5 py-14 md:py-20">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
             <div>
-                <h2 class="section-title">A few practical things.</h2>
-                <ul class="mt-6 space-y-3 text-sm">
+                <h2 class="section-title">A few promises.</h2>
+                <ul class="mt-6 space-y-5">
                     <li class="flex items-start gap-3">
-                        <span class="check-badge">
+                        <span class="check-badge size-6">
                           <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
                         </span>
-                        <span><span class="font-semibold text-gray-900">All your sports.</span> Ride, run, swim, hike, ski. Even Zwift worlds get their own breakdown.</span>
+                        <div>
+                            <h3 class="text-[17px] font-bold">Your data stays yours.</h3>
+                            <p class="text-[15px] text-gray-600">Runs on your own server. No accounts, no tracking, no ads.</p>
+                            <p class="mt-1.5 text-[13px] text-gray-600">To add place names and weather, Dreeve sends requests to <a href="https://nominatim.org" target="_blank" rel="noopener" class="underline hover:text-gray-900">Nominatim</a> and <a href="https://open-meteo.com" target="_blank" rel="noopener" class="underline hover:text-gray-900">Open-Meteo</a> during import. Your browser loads map tiles from OpenStreetMap and checks GitHub for updates.</p>
+                        </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="check-badge">
+                        <span class="check-badge size-6">
                           <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
                         </span>
-                        <span><span class="font-semibold text-gray-900">Multiple data sources.</span> Import activity files, use a connector for
-                            <a href="https://github.com/dreeveapp/dreeve-garmin-connector" target="_blank" rel="noopener" class="inline-link">Garmin</a>,
-                            <a href="https://github.com/dreeveapp/dreeve-wahoo-connector" target="_blank" rel="noopener" class="inline-link">Wahoo</a>,
-                            <a href="https://github.com/dreeveapp/dreeve-hammerhead-connector" target="_blank" rel="noopener" class="inline-link">Hammerhead</a>,
-                            <a href="https://github.com/dreeveapp/dreeve-polar-connector" target="_blank" rel="noopener" class="inline-link">Polar</a> and
-                            <a href="https://github.com/dreeveapp/dreeve-zepp-connector" target="_blank" rel="noopener" class="inline-link">Zepp/Amazfit</a>, or sync from Strava.</span>
+                        <div>
+                            <h3 class="text-[17px] font-bold">Free forever.</h3>
+                            <p class="text-[15px] text-gray-600">No subscription and no premium tier.</p>
+                        </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="check-badge">
+                        <span class="check-badge size-6">
                           <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
                         </span>
-                        <span><span class="font-semibold text-gray-900">Light & dark theme.</span> Picks your system preference and remembers it.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="check-badge">
-                          <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
-                        </span>
-                        <span><span class="font-semibold text-gray-900">Translated.</span> English, Nederlands, Deutsch, Français, Italiano, Português and more.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="check-badge">
-                          <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
-                        </span>
-                        <span><span class="font-semibold text-gray-900">Mobile-ready.</span> Install as a PWA and use it like a native app.</span>
+                        <div>
+                            <h3 class="text-[17px] font-bold">Open source.</h3>
+                            <p class="text-[15px] text-gray-600">AGPL-3.0 licensed and built in the open on GitHub. Audit it, fork it, contribute to it.</p>
+                        </div>
                     </li>
                 </ul>
             </div>
             <div>
-                <h2 class="section-title">And a few promises.</h2>
-                <ul class="mt-6 space-y-3 text-sm">
+                <h2 class="section-title">And a few practical things.</h2>
+                <ul class="mt-6 space-y-5">
                     <li class="flex items-start gap-3">
-                        <span class="check-badge">
+                        <span class="check-badge size-6">
                           <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
                         </span>
-                        <span><span class="font-semibold text-gray-900">Your data stays yours.</span> Runs on your own server. No accounts, no tracking, no ads.<span class="block mt-1 text-xs text-gray-400">To add place names and weather, Dreeve sends requests to <a href="https://nominatim.org" target="_blank" rel="noopener" class="underline hover:text-gray-600">Nominatim</a> and <a href="https://open-meteo.com" target="_blank" rel="noopener" class="underline hover:text-gray-600">Open-Meteo</a> during import. Your browser loads map tiles from OpenStreetMap and checks GitHub for updates.</span></span>
+                        <div>
+                            <h3 class="text-[17px] font-bold">All your sports.</h3>
+                            <p class="text-[15px] text-gray-600">Ride, run, swim, hike, ski. Even Zwift worlds get their own breakdown.</p>
+                        </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="check-badge">
+                        <span class="check-badge size-6">
                           <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
                         </span>
-                        <span><span class="font-semibold text-gray-900">Free forever.</span> No subscription and no premium tier.</span>
+                        <div>
+                            <h3 class="text-[17px] font-bold">Multiple data sources.</h3>
+                            <p class="text-[15px] text-gray-600">Import activity files, use a connector for
+                                <a href="https://github.com/dreeveapp/dreeve-garmin-connector" target="_blank" rel="noopener" class="inline-link">Garmin</a>,
+                                <a href="https://github.com/dreeveapp/dreeve-wahoo-connector" target="_blank" rel="noopener" class="inline-link">Wahoo</a>,
+                                <a href="https://github.com/dreeveapp/dreeve-hammerhead-connector" target="_blank" rel="noopener" class="inline-link">Hammerhead</a>,
+                                <a href="https://github.com/dreeveapp/dreeve-polar-connector" target="_blank" rel="noopener" class="inline-link">Polar</a> and
+                                <a href="https://github.com/dreeveapp/dreeve-zepp-connector" target="_blank" rel="noopener" class="inline-link">Zepp/Amazfit</a>, or sync from Strava.</p>
+                        </div>
                     </li>
                     <li class="flex items-start gap-3">
-                        <span class="check-badge">
+                        <span class="check-badge size-6">
                           <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
                         </span>
-                        <span><span class="font-semibold text-gray-900">Open source.</span> AGPL-3.0 licensed and built in the open on GitHub. Audit it, fork it, contribute to it.</span>
+                        <div>
+                            <h3 class="text-[17px] font-bold">Light & dark theme.</h3>
+                            <p class="text-[15px] text-gray-600">Picks your system preference and remembers it.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="check-badge size-6">
+                          <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
+                        </span>
+                        <div>
+                            <h3 class="text-[17px] font-bold">Translated.</h3>
+                            <p class="text-[15px] text-gray-600">English, Nederlands, Deutsch, Français, Italiano, Português and more.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="check-badge size-6">
+                          <svg aria-hidden="true" class="size-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5L20 7"/></svg>
+                        </span>
+                        <div>
+                            <h3 class="text-[17px] font-bold">Mobile-ready.</h3>
+                            <p class="text-[15px] text-gray-600">Install as a PWA and use it like a native app.</p>
+                        </div>
                     </li>
                 </ul>
             </div>
