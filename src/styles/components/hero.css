@@ -8,10 +8,6 @@
         mask-image: linear-gradient(#000 90%, transparent);
     }
 
-    .hero__title {
-        @apply font-black leading-[1.02] tracking-[-0.035em] text-[clamp(2.5rem,4.375vw,3.5rem)];
-    }
-
     .hero .btn-outline:not(:hover) {
         @apply bg-white;
     }

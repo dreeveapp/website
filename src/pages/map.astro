@@ -22,7 +22,7 @@ const stickers = JSON.parse(readFileSync('public/stickers.geojson', 'utf8'))
 >
 <main class="relative flex-1 min-h-0">
     <h1 class="sr-only">Where people use Dreeve</h1>
-    <div id="dreeve-map" class="dreeve-map dreeve-map--full" data-deep-links data-stickers-url="/stickers.geojson" aria-label="World map of the cities where people use Dreeve">
+    <div id="dreeve-map" class="dreeve-map h-full" data-deep-links data-stickers-url="/stickers.geojson" aria-label="World map of the cities where people use Dreeve">
         <p class="dreeve-map-placeholder">Loading map…</p>
     </div>
     <div class="dreeve-map-card text-center">

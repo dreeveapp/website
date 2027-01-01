@@ -27,15 +27,15 @@ import Base from '../layouts/Base.astro';
             <div id="sticker-photo-picker" class="dreeve-map sticker-picker-map mt-3" aria-label="Map to pick the coordinates of your sticker">
                 <p class="dreeve-map-placeholder">Loading map…</p>
             </div>
-            <div id="sticker-photo-picker-readout" class="sticker-picker-readout">
-                <div class="sticker-picker-row">
+            <div id="sticker-photo-picker-readout" class="mt-4 text-sm text-gray-600">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <span class="sticker-picker-coordinates" data-coordinates aria-live="polite">Click the map to place a pin on your sticker's spot.</span>
                     <div class="sticker-picker-actions">
                         <button type="button" class="btn btn-outline px-4 py-2" data-locate hidden>Use my location</button>
                         <button type="button" class="btn btn-outline px-4 py-2" data-copy disabled>Copy coordinates</button>
                     </div>
                 </div>
-                <p class="sticker-picker-error" data-location-error role="alert" hidden></p>
+                <p class="mt-2 text-red-600" data-location-error role="alert" hidden></p>
             </div>
             <iframe data-tally-src="https://tally.so/embed/kbNXLZ?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
                     loading="lazy" width="100%" height="500" frameborder="0" title="Sticker photo form" class="mt-10"></iframe>

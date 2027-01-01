@@ -12,14 +12,6 @@
         }
     }
 
-    .sticker-picker-readout {
-        @apply mt-4 text-sm text-gray-600;
-    }
-
-    .sticker-picker-row {
-        @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
-    }
-
     .sticker-picker-coordinates {
         @apply min-w-0;
 
@@ -35,9 +27,5 @@
         .btn {
             @apply flex-1 justify-center sm:flex-none;
         }
-    }
-
-    .sticker-picker-error {
-        @apply mt-2 text-red-600;
     }
 }
