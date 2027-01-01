@@ -12,7 +12,7 @@
     }
 
     .dreeve-map-card {
-        @apply absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-xl bg-white/95 p-4 shadow-lg ring-1 ring-gray-200 backdrop-blur;
+        @apply absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-xl bg-white/95 p-4 shadow-sm ring-1 ring-gray-200 backdrop-blur;
     }
 
     .dreeve-map-placeholder {
@@ -34,7 +34,7 @@
 
     /* Hidden on phones, like the flags. */
     .dreeve-map-stickers {
-        @apply absolute bottom-3 left-3 z-10 hidden rounded-xl bg-white/95 p-4 shadow-lg ring-1 ring-gray-200 backdrop-blur sm:block;
+        @apply absolute bottom-3 left-3 z-10 hidden rounded-xl bg-white/95 p-4 shadow-sm ring-1 ring-gray-200 backdrop-blur sm:block;
     }
 
     .dreeve-map-sticker {
