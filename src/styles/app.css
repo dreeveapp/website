@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "./components/buttons.css";
 @import "./components/hero.css";
+@import "./components/dashboard-preview.css";
 @import "./components/feature-item.css";
 @import "./components/window.css";
 @import "./components/dialog.css";
