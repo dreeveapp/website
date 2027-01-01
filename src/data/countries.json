@@ -19,6 +19,7 @@
     "Slovakia": { "code": "sk", "continent": "Europe" },
     "Spain": { "code": "es", "continent": "Europe" },
     "Sweden": { "code": "se", "continent": "Europe" },
+    "Switzerland": { "code": "ch", "continent": "Europe" },
     "United Kingdom": { "code": "gb", "continent": "Europe" },
     "United States": { "code": "us", "continent": "North America" }
 }
