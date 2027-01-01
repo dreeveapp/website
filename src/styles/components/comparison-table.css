@@ -1,0 +1,40 @@
+@layer components {
+    .comparison-table {
+        /* Separate borders, so the Dreeve column can have its own outline and rounded corners. */
+        @apply w-full min-w-[640px] table-fixed border-separate border-spacing-0 text-left text-base text-gray-600;
+
+        & th,
+        & td {
+            @apply border-b border-gray-200 px-5 md:px-7;
+        }
+
+        & th {
+            /* The transparent line keeps both names level with each other. */
+            @apply border-t-3 border-t-transparent py-5 align-middle text-xl md:text-2xl font-extrabold tracking-tight text-gray-500;
+        }
+
+        & td {
+            @apply py-4 md:py-5 align-top;
+        }
+
+        & tr > :nth-child(1) {
+            @apply w-[27%] pl-0 font-bold text-gray-900;
+        }
+
+        & tr > :nth-child(2) {
+            @apply w-[45%] border-x bg-white font-medium text-gray-900;
+        }
+
+        & th:nth-child(2) {
+            @apply border-t-strava-orange font-extrabold;
+        }
+
+        & tbody tr:last-child > :not(:nth-child(2)) {
+            @apply border-b-0;
+        }
+
+        & tbody tr:last-child > :nth-child(2) {
+            @apply rounded-b-[14px];
+        }
+    }
+}
