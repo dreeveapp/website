@@ -7,9 +7,16 @@ class DreeveMap {
     static CLUSTER_MAX_ZOOM = 12;
     static DEEP_LINK_ZOOM = 9;
     static COUNTRY_MAX_ZOOM = 5;
+    // Further out, the stickers would cover the city clusters.
+    static STICKER_MIN_ZOOM = 4;
+    // Close enough to tell apart stickers in the same city.
+    static STICKER_ZOOM = 11;
+    // Puts an opened sticker below the centre, so its photo fits above it.
+    static STICKER_OFFSET = [0, 130];
 
     constructor(container, {
         dataUrl = '/places.geojson',
+        stickersUrl = null,
         mapUrl = '/map',
         preview = false,
         lazy = false,
@@ -17,10 +24,12 @@ class DreeveMap {
     } = {}) {
         this.container = container;
         this.dataUrl = dataUrl;
+        this.stickersUrl = stickersUrl;
         this.mapUrl = mapUrl;
         this.preview = preview;
         this.deepLinks = deepLinks;
         this.features = new Map();
+        this.stickers = new Map();
         this.markers = new Map();
         this.shown = new Set();
 
@@ -43,7 +52,7 @@ class DreeveMap {
     }
 
     load() {
-        Promise.all([this.loadLibrary(), this.loadData()])
+        Promise.all([this.loadLibrary(), this.loadData(), this.loadStickers()])
             .then(([, data]) => this.init(data))
             .catch(() => {
                 this.container.querySelector('.dreeve-map-placeholder').textContent = 'The map could not be loaded.';
@@ -71,6 +80,20 @@ class DreeveMap {
         return response.json();
     }
 
+    async loadStickers() {
+        if (!this.stickersUrl) return;
+        try {
+            const response = await fetch(this.stickersUrl);
+            if (!response.ok) return;
+            const { features } = await response.json();
+            for (const feature of features) {
+                this.stickers.set(feature.properties.id, feature);
+            }
+        } catch {
+            // The map is still useful without the stickers.
+        }
+    }
+
     init(data) {
         for (const feature of data.features) {
             this.features.set(feature.properties.id, feature);
@@ -90,6 +113,7 @@ class DreeveMap {
         this.map.on('load', () => {
             this.container.querySelector('.dreeve-map-placeholder')?.remove();
             this.addPlaces(data);
+            this.addStickers();
             if (!this.preview) this.initCountryButtons();
             if (this.deepLinks) this.initDeepLinks();
         });
@@ -216,6 +240,84 @@ class DreeveMap {
         return count === 1 ? '1 person' : `${count} people`;
     }
 
+    syncStickerVisibility() {
+        const visible = this.map.getZoom() >= DreeveMap.STICKER_MIN_ZOOM;
+        this.container.classList.toggle('dreeve-map--stickers', visible);
+    }
+
+    addStickers() {
+        if (this.stickers.size === 0) return;
+
+        for (const { geometry, properties } of this.stickers.values()) {
+            const pin = document.createElement('button');
+            pin.type = 'button';
+            pin.className = 'dreeve-sticker-pin';
+            pin.setAttribute('aria-label', `Dreeve sticker in ${properties.city}, ${properties.country}`);
+            const photo = document.createElement('span');
+            photo.style.backgroundImage = `url("${properties.thumbnail}")`;
+            pin.appendChild(photo);
+            pin.addEventListener('click', (event) => {
+                // Also a click on the map otherwise, which would close the popup.
+                event.stopPropagation();
+                this.openSticker(properties.id);
+            });
+            new maplibregl.Marker({ element: pin, anchor: 'bottom' })
+                .setLngLat(geometry.coordinates)
+                .addTo(this.map);
+        }
+        this.syncStickerVisibility();
+        this.map.on('zoom', () => this.syncStickerVisibility());
+        this.map.on('move', () => this.stickerPopup?.remove());
+    }
+
+    async openSticker(id) {
+        const { geometry, properties } = this.stickers.get(id);
+
+        this.openingId = id;
+        this.stickerPopup?.remove();
+        const arrived = this.map.once('moveend');
+        this.map.flyTo({
+            center: geometry.coordinates,
+            zoom: Math.max(DreeveMap.STICKER_ZOOM, this.map.getZoom()),
+            offset: DreeveMap.STICKER_OFFSET,
+            essential: true,
+        });
+        await arrived;
+        // Stop when something else was opened or the view was reset in the meantime.
+        if (this.openingId !== id) return;
+
+        this.stickerPopup?.remove();
+        this.stickerPopup = this.createStickerPopup(properties)
+            .setLngLat(geometry.coordinates)
+            .addTo(this.map);
+        if (this.deepLinks) history.replaceState(null, '', `#${encodeURIComponent(id)}`);
+    }
+
+    createStickerPopup({ id, city, country, photo }) {
+        const figure = document.createElement('figure');
+        const image = document.createElement('img');
+        image.src = photo;
+        image.alt = `Dreeve sticker in ${city}, ${country}`;
+        const caption = document.createElement('figcaption');
+        caption.textContent = `${city}, ${country}`;
+        figure.append(image, caption);
+
+        const popup = new maplibregl.Popup({
+            anchor: 'bottom',
+            offset: 52,
+            maxWidth: 'none',
+            className: 'dreeve-sticker-popup',
+            locationOccludedOpacity: 0,
+        }).setDOMContent(figure);
+        popup.on('close', () => {
+            if (this.deepLinks && this.hashId() === id) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        });
+
+        return popup;
+    }
+
     initCountryButtons() {
         for (const button of document.querySelectorAll('[data-map-country]')) {
             button.addEventListener('click', () => this.showCountry(button.dataset.mapCountry));
@@ -236,7 +338,8 @@ class DreeveMap {
     initDeepLinks() {
         const openFromHash = () => {
             const id = this.hashId();
-            if (id) this.openPlace(id);
+            if (!id) return;
+            this.stickers.has(id) ? this.openSticker(id) : this.openPlace(id);
         };
         openFromHash();
         window.addEventListener('hashchange', openFromHash);
@@ -269,9 +372,10 @@ class DreeveMap {
 
 const dreeveMapContainer = document.getElementById('dreeve-map');
 if (dreeveMapContainer) {
-    const { preview, lazy, deepLinks, mapUrl } = dreeveMapContainer.dataset;
+    const { preview, lazy, deepLinks, mapUrl, stickersUrl } = dreeveMapContainer.dataset;
     new DreeveMap(dreeveMapContainer, {
         mapUrl,
+        stickersUrl,
         preview: preview !== undefined,
         lazy: lazy !== undefined,
         deepLinks: deepLinks !== undefined,

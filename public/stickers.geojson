@@ -1,0 +1,8 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [6.125, 45.013]}, "properties": {"id": "sticker-les-2-alpes-france", "city": "Les 2 Alpes", "country": "France", "photo": "/assets/stickers/les-2-alpes-france.webp", "thumbnail": "/assets/stickers/les-2-alpes-france-thumb.webp"}},
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-77.463, 38.843]}, "properties": {"id": "sticker-centreville-1-united-states", "city": "Centreville", "country": "United States", "photo": "/assets/stickers/centreville-1-united-states.webp", "thumbnail": "/assets/stickers/centreville-1-united-states-thumb.webp"}},
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-77.442, 38.867]}, "properties": {"id": "sticker-centreville-2-united-states", "city": "Centreville", "country": "United States", "photo": "/assets/stickers/centreville-2-united-states.webp", "thumbnail": "/assets/stickers/centreville-2-united-states-thumb.webp"}}
+    ]
+}

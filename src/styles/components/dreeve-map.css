@@ -52,4 +52,61 @@
             @apply invisible;
         }
     }
+
+    .dreeve-sticker-pin {
+        @apply z-1 block h-12 w-10 p-0 bg-transparent border-0 cursor-pointer;
+
+        /* The tip points at the coordinates: the bottom centre of the pin. */
+        &::after {
+            @apply absolute bottom-0 left-1/2 -translate-x-1/2 border-x-[6px] border-t-[9px] border-x-transparent border-t-white content-[''];
+        }
+
+        span {
+            @apply block size-10 rounded-full border-[3px] border-white bg-gray-200 bg-cover bg-center shadow-md origin-bottom transition-[scale];
+        }
+
+        &:hover span {
+            @apply scale-110;
+        }
+
+        /* On the far side of the globe. */
+        &.maplibregl-marker-covered {
+            @apply invisible;
+        }
+
+        /* Zoomed out. MapLibre sets the opacity inline, so overriding it needs !important. */
+        .dreeve-map:not(.dreeve-map--stickers) & {
+            @apply invisible opacity-0!;
+        }
+    }
+
+    /* The MapLibre stylesheet is not in a layer, so overriding it needs !important. */
+    .dreeve-sticker-popup {
+        @apply z-2;
+
+        .maplibregl-popup-content {
+            @apply p-0! rounded-xl! overflow-hidden shadow-lg!;
+        }
+
+        .maplibregl-popup-close-button {
+            @apply top-2! right-2! size-7 rounded-full! bg-white/90! text-[0px]! text-gray-700;
+
+            /* Drawn instead of the × character, which fonts don't centre. */
+            &::before, &::after {
+                @apply absolute inset-0 m-auto h-0.5 w-3 rotate-45 rounded-full bg-current content-[''];
+            }
+
+            &::after {
+                @apply -rotate-45;
+            }
+        }
+
+        img {
+            @apply block size-56 object-cover;
+        }
+
+        figcaption {
+            @apply px-3 py-2 text-center text-sm font-semibold text-gray-900;
+        }
+    }
 }
