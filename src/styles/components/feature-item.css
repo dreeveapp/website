@@ -8,8 +8,7 @@
     }
 
     .feature-item__button {
-        @apply inline-flex items-center gap-1.5 text-left cursor-pointer transition-colors
-               rounded-sm outline-offset-4 outline-strava-orange focus-visible:outline-2;
+        @apply inline-flex items-center gap-1.5 text-left cursor-pointer transition-colors outline-none;
 
         &::after {
             @apply content-[''] absolute inset-0;
