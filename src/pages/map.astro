@@ -1,8 +1,11 @@
 ---
+import { readFileSync } from 'node:fs';
 import { getReach } from '../lib/reach.js';
 import Base from '../layouts/Base.astro';
 
 const reach = getReach();
+const stickers = JSON.parse(readFileSync('public/stickers.geojson', 'utf8'))
+    .features.map((feature) => feature.properties);
 ---
 <Base
     title="Where People Use Dreeve | Dreeve"
@@ -37,6 +40,23 @@ const reach = getReach();
             ))}
         </ul>
         <a href="/add-your-city" class="btn btn-primary mt-3 px-4 py-2">Put your city on the map</a>
+    </div>
+    <div class="dreeve-map-stickers">
+        <h2 class="text-sm font-bold text-gray-900">Stickers in the wild</h2>
+        <ul class="mt-2 flex gap-2">
+            {stickers.map(({ id, city, country, thumbnail }) => (
+            <li>
+                <button type="button" class="dreeve-map-sticker" data-map-sticker={id} title={`${city}, ${country}`} aria-label={`Show the sticker in ${city}, ${country}`}>
+                    <img src={thumbnail} alt="" width="40" height="40"/>
+                </button>
+            </li>
+            ))}
+            <li>
+                <a href="/sticker-photo" class="dreeve-map-sticker dreeve-map-sticker--add" title="Send in your sticker photo" aria-label="Send in your sticker photo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </a>
+            </li>
+        </ul>
     </div>
 </main>
 <script>

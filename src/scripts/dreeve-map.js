@@ -265,6 +265,9 @@ class DreeveMap {
                 .setLngLat(geometry.coordinates)
                 .addTo(this.map);
         }
+        for (const button of document.querySelectorAll('[data-map-sticker]')) {
+            button.addEventListener('click', () => this.openSticker(button.dataset.mapSticker));
+        }
         this.syncStickerVisibility();
         this.map.on('zoom', () => this.syncStickerVisibility());
         this.map.on('move', () => this.stickerPopup?.remove());

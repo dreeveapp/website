@@ -32,6 +32,27 @@
         }
     }
 
+    /* Hidden on phones, like the flags. */
+    .dreeve-map-stickers {
+        @apply absolute bottom-3 left-3 z-10 hidden rounded-xl bg-white/95 p-4 shadow-lg ring-1 ring-gray-200 backdrop-blur sm:block;
+    }
+
+    .dreeve-map-sticker {
+        @apply flex size-10 items-center justify-center rounded-full cursor-pointer transition-[scale] hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-strava-orange;
+
+        img {
+            @apply size-10 max-w-none rounded-full object-cover ring-1 ring-gray-200;
+        }
+    }
+
+    .dreeve-map-sticker--add {
+        @apply border-2 border-dashed border-gray-300 text-gray-500 hover:border-strava-orange hover:text-strava-orange;
+
+        svg {
+            @apply size-5;
+        }
+    }
+
     .dreeve-map-reset svg {
         @apply mx-auto size-[18px] text-gray-800;
     }
