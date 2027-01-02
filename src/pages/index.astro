@@ -1,5 +1,6 @@
 ---
 import Community from '../components/Community.astro';
+import MapPreview from '../components/MapPreview.astro';
 import site from '../data/site.json';
 import Base from '../layouts/Base.astro';
 ---
@@ -352,6 +353,9 @@ $ <span class="text-orange-400">docker</span> compose up
 </section>
 <section class="bg-gray-50 border-y border-gray-200">
     <Community />
+    <div class="max-w-4xl mx-auto px-4 sm:px-5 pb-14 md:pb-20">
+        <MapPreview />
+    </div>
 </section>
 <script>
     import '../scripts/feature-dialog.js';
