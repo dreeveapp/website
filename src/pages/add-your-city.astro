@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import MapPreview from '../components/MapPreview.astro';
 ---
 <Base
     title="Tell Us Where You Use Dreeve | Dreeve"
@@ -36,16 +37,10 @@ import Base from '../layouts/Base.astro';
                 Dreeve around the <span class="text-strava-orange">globe</span>
             </h2>
         </div>
-        <div id="dreeve-map" class="dreeve-map dreeve-map--preview mt-8" data-preview data-lazy data-map-url="/map" aria-label="Preview of the world map of the cities where people use Dreeve">
-            <p class="dreeve-map-placeholder">Loading map…</p>
-        </div>
-        <div class="mt-6 flex justify-center">
-            <a href="/map" class="btn btn-outline">Explore the map</a>
+        <div class="mt-8">
+            <MapPreview />
         </div>
     </section>
 </main>
 <script is:inline async src="https://tally.so/widgets/embed.js" onload="Tally.loadEmbeds()"></script>
-<script>
-    import '../scripts/dreeve-map.js';
-</script>
 </Base>
