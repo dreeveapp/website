@@ -1,6 +1,12 @@
 @layer components {
+    /* Keeps the page behind the dialog from scrolling. The gutter prevents a shift when the scrollbar disappears. */
+    html:has(.preview-dialog[open]) {
+        @apply overflow-hidden;
+        scrollbar-gutter: stable;
+    }
+
     .preview-dialog {
-        @apply @container m-auto w-[calc(100%-2rem)] max-w-7xl p-0 bg-white rounded-xl shadow-2xl overflow-x-hidden overflow-y-auto focus:outline-none
+        @apply @container m-auto w-[calc(100%-2rem)] max-w-7xl p-0 bg-transparent overflow-x-hidden overflow-y-auto focus:outline-none
                md:max-w-[clamp(44rem,(100dvh-11rem)*2.04,80rem)];
 
         &::backdrop {
@@ -8,11 +14,15 @@
         }
 
         [data-close-preview], [data-previous-preview], [data-next-preview] {
-            @apply shrink-0 inline-flex items-center justify-center rounded-md text-gray-400 hover:bg-gray-200/70 hover:text-gray-700 transition cursor-pointer;
+            @apply shrink-0 inline-flex items-center justify-center rounded-md transition cursor-pointer;
+        }
+
+        [data-previous-preview], [data-next-preview] {
+            @apply text-gray-300 hover:bg-white/10 hover:text-white;
         }
 
         [data-close-preview] {
-            @apply relative -mr-1 after:content-[''] after:absolute after:-inset-y-3 after:-left-3.5 after:-right-2.5;
+            @apply text-gray-400 hover:bg-gray-200/70 hover:text-gray-700 relative -mr-1 after:content-[''] after:absolute after:-inset-y-3 after:-left-3.5 after:-right-2.5;
         }
     }
 
@@ -21,11 +31,11 @@
     }
 
     .preview-dialog__footer {
-        @apply flex flex-col gap-x-8 gap-y-1 px-5 pt-4 pb-2 border-t border-gray-200
-               md:flex-row md:items-center md:py-3;
+        @apply flex flex-col gap-x-8 gap-y-1 px-1 pt-4
+               md:flex-row md:items-center;
     }
 
     .preview-dialog__description {
-        @apply mt-0.5 min-h-[3lh] text-[13px]/5 md:text-sm text-gray-600 @min-[22rem]:min-h-[2lh] @5xl:min-h-0;
+        @apply mt-0.5 min-h-[3lh] text-[13px]/5 md:text-sm text-gray-300 @min-[22rem]:min-h-[2lh] @5xl:min-h-0;
     }
 }
