@@ -221,7 +221,7 @@ class DreeveMap {
     }
 
     createMarker(feature) {
-        const { id, city, country, count } = feature.properties;
+        const { id, city, country } = feature.properties;
         const pin = document.createElement(this.preview ? 'a' : 'button');
         if (this.preview) {
             pin.href = `${this.mapUrl}#${encodeURIComponent(id)}`;
@@ -231,13 +231,9 @@ class DreeveMap {
         }
         pin.className = 'dreeve-pin';
         pin.appendChild(document.createElement('span'));
-        pin.setAttribute('aria-label', `${city}, ${country}: ${this.peopleLabel(count)}`);
+        pin.setAttribute('aria-label', `${city}, ${country}`);
 
         return new maplibregl.Marker({ element: pin }).setLngLat(feature.geometry.coordinates);
-    }
-
-    peopleLabel(count) {
-        return count === 1 ? '1 person' : `${count} people`;
     }
 
     syncStickerVisibility() {
