@@ -3,10 +3,6 @@
         @apply relative w-full overflow-hidden bg-gray-50;
     }
 
-    .dreeve-map--preview {
-        @apply h-64 md:h-80 rounded-xl ring-1 ring-gray-200 cursor-pointer;
-    }
-
     .dreeve-map-card {
         @apply absolute top-3 left-3 z-10 max-w-[calc(100%-1.5rem)] rounded-xl bg-white/95 p-4 shadow-sm ring-1 ring-gray-200 backdrop-blur;
     }

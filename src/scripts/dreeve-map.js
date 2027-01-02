@@ -17,38 +17,18 @@ class DreeveMap {
     constructor(container, {
         dataUrl = '/places.geojson',
         stickersUrl = null,
-        mapUrl = '/map',
-        preview = false,
-        lazy = false,
         deepLinks = false,
     } = {}) {
         this.container = container;
         this.dataUrl = dataUrl;
         this.stickersUrl = stickersUrl;
-        this.mapUrl = mapUrl;
-        this.preview = preview;
         this.deepLinks = deepLinks;
         this.features = new Map();
         this.stickers = new Map();
         this.markers = new Map();
         this.shown = new Set();
 
-        if (preview) {
-            container.addEventListener('click', (event) => {
-                if (event.target.closest('a, .maplibregl-ctrl')) return;
-                window.location.href = mapUrl;
-            });
-        }
-        lazy ? this.observeViewport() : this.load();
-    }
-
-    observeViewport() {
-        const observer = new IntersectionObserver((entries) => {
-            if (!entries.some((entry) => entry.isIntersecting)) return;
-            observer.disconnect();
-            this.load();
-        }, { rootMargin: '400px 0px' });
-        observer.observe(this.container);
+        this.load();
     }
 
     load() {
@@ -103,18 +83,15 @@ class DreeveMap {
             container: this.container,
             style: DreeveMap.STYLE_URL,
             ...this.worldView(),
-            interactive: !this.preview,
         });
-        if (!this.preview) {
-            this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
-            this.map.addControl(this.createResetControl());
-        }
+        this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
+        this.map.addControl(this.createResetControl());
         this.map.on('style.load', () => this.map.setProjection({ type: 'globe' }));
         this.map.on('load', () => {
             this.container.querySelector('.dreeve-map-placeholder')?.remove();
             this.addPlaces(data);
             this.addStickers();
-            if (!this.preview) this.initCountryButtons();
+            this.initCountryButtons();
             if (this.deepLinks) this.initDeepLinks();
         });
     }
@@ -183,17 +160,15 @@ class DreeveMap {
             paint: { 'text-color': '#ffffff' },
         });
 
-        if (!this.preview) {
-            this.map.on('click', 'place-clusters', async (event) => {
-                const [cluster] = event.features;
-                const expansionZoom = await this.map.getSource('places').getClusterExpansionZoom(cluster.properties.cluster_id);
-                // Zoom past the split point: landing exactly on it can leave the cluster whole.
-                const zoom = Math.max(expansionZoom, this.map.getZoom()) + 0.5;
-                this.map.easeTo({ center: cluster.geometry.coordinates, zoom, essential: true });
-            });
-            this.map.on('mouseenter', 'place-clusters', () => { this.map.getCanvas().style.cursor = 'pointer'; });
-            this.map.on('mouseleave', 'place-clusters', () => { this.map.getCanvas().style.cursor = ''; });
-        }
+        this.map.on('click', 'place-clusters', async (event) => {
+            const [cluster] = event.features;
+            const expansionZoom = await this.map.getSource('places').getClusterExpansionZoom(cluster.properties.cluster_id);
+            // Zoom past the split point: landing exactly on it can leave the cluster whole.
+            const zoom = Math.max(expansionZoom, this.map.getZoom()) + 0.5;
+            this.map.easeTo({ center: cluster.geometry.coordinates, zoom, essential: true });
+        });
+        this.map.on('mouseenter', 'place-clusters', () => { this.map.getCanvas().style.cursor = 'pointer'; });
+        this.map.on('mouseleave', 'place-clusters', () => { this.map.getCanvas().style.cursor = ''; });
         this.map.on('render', () => this.syncMarkers());
     }
 
@@ -222,13 +197,9 @@ class DreeveMap {
 
     createMarker(feature) {
         const { id, city, country } = feature.properties;
-        const pin = document.createElement(this.preview ? 'a' : 'button');
-        if (this.preview) {
-            pin.href = `${this.mapUrl}#${encodeURIComponent(id)}`;
-        } else {
-            pin.type = 'button';
-            pin.addEventListener('click', () => this.openPlace(id));
-        }
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.addEventListener('click', () => this.openPlace(id));
         pin.className = 'dreeve-pin';
         pin.appendChild(document.createElement('span'));
         pin.setAttribute('aria-label', `${city}, ${country}`);
@@ -371,12 +342,9 @@ class DreeveMap {
 
 const dreeveMapContainer = document.getElementById('dreeve-map');
 if (dreeveMapContainer) {
-    const { preview, lazy, deepLinks, mapUrl, stickersUrl } = dreeveMapContainer.dataset;
+    const { deepLinks, stickersUrl } = dreeveMapContainer.dataset;
     new DreeveMap(dreeveMapContainer, {
-        mapUrl,
         stickersUrl,
-        preview: preview !== undefined,
-        lazy: lazy !== undefined,
         deepLinks: deepLinks !== undefined,
     });
 }
