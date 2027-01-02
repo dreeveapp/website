@@ -3,7 +3,6 @@ import land from '../../data/world-land.svg?raw';
 
 const DOT_RADIUS = 8;
 
-// The Natural Earth projection, scaled and moved to match the land in src/data/world-land.svg.
 const SCALE = 214.61511747490917;
 const CENTER = [600, 323.5240283071948];
 
@@ -19,7 +18,6 @@ function project([longitude, latitude]) {
 }
 
 export function GET() {
-    // Relative to the project root, like in src/lib/reach.js.
     const dots = JSON.parse(readFileSync('public/places.geojson', 'utf8')).features.map(({ geometry }) => {
         const [x, y] = project(geometry.coordinates);
         return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${DOT_RADIUS}"/>`;

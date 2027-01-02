@@ -1,5 +1,4 @@
 @layer components {
-    /* Keeps the page behind the dialog from scrolling. The gutter prevents a shift when the scrollbar disappears. */
     html:has(.preview-dialog[open]) {
         @apply overflow-hidden;
         scrollbar-gutter: stable;
@@ -22,7 +21,8 @@
         }
 
         [data-close-preview] {
-            @apply text-gray-400 hover:bg-gray-200/70 hover:text-gray-700 relative -mr-1 after:content-[''] after:absolute after:-inset-y-3 after:-left-3.5 after:-right-2.5;
+            @apply text-gray-400 hover:bg-gray-200/70 hover:text-gray-700 relative -mr-1 after:content-[''] after:absolute after:-inset-y-3 after:-left-3.5 after:-right-2.5
+                   max-md:after:-bottom-6 max-md:after:-left-6;
         }
     }
 

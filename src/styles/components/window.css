@@ -4,15 +4,15 @@
     }
 
     .window-bar {
-        @apply flex items-center gap-3 px-3.5 py-2.5 border-b border-gray-200
+        @apply flex items-center gap-3 px-2.5 py-1.5 md:px-3.5 md:py-2.5 border-b border-gray-200
                bg-gradient-to-b from-gray-50 to-gray-100/70;
     }
 
     .window-dots {
-        @apply flex gap-1.5;
+        @apply flex gap-1 md:gap-1.5;
 
         & > span {
-            @apply size-2.5 rounded-full nth-[1]:bg-[#ff5f57] nth-[2]:bg-[#febc2e] nth-[3]:bg-[#28c840];
+            @apply size-2 md:size-2.5 rounded-full nth-[1]:bg-[#ff5f57] nth-[2]:bg-[#febc2e] nth-[3]:bg-[#28c840];
         }
     }
 
