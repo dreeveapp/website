@@ -2,6 +2,7 @@
     "type": "FeatureCollection",
     "features": [
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [144.96, -37.81]}, "properties": {"id": "melbourne-australia", "city": "Melbourne", "country": "Australia", "count": 2}},
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [14.06, 48.07]}, "properties": {"id": "sattledt-austria", "city": "Sattledt", "country": "Austria", "count": 1}},
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [16.37, 48.21]}, "properties": {"id": "vienna-austria", "city": "Vienna", "country": "Austria", "count": 2}},
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [13.85, 46.61]}, "properties": {"id": "villach-austria", "city": "Villach", "country": "Austria", "count": 1}},
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [4.4, 51.22]}, "properties": {"id": "antwerp-belgium", "city": "Antwerp", "country": "Belgium", "count": 1}},
@@ -65,6 +66,7 @@
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-80, 40.44]}, "properties": {"id": "pittsburgh-united-states", "city": "Pittsburgh", "country": "United States", "count": 1}},
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-111.89, 40.76]}, "properties": {"id": "salt-lake-city-united-states", "city": "Salt Lake City", "country": "United States", "count": 2}},
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.49, 29.42]}, "properties": {"id": "san-antonio-united-states", "city": "San Antonio", "country": "United States", "count": 1}},
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-117.3, 34.12]}, "properties": {"id": "san-bernardino-united-states", "city": "San Bernardino", "country": "United States", "count": 1}},
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.33, 47.61]}, "properties": {"id": "seattle-united-states", "city": "Seattle", "country": "United States", "count": 2}},
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-83.56, 41.66]}, "properties": {"id": "toledo-united-states", "city": "Toledo", "country": "United States", "count": 1}},
         {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-77.04, 38.91]}, "properties": {"id": "washington-d-c-united-states", "city": "Washington, D.C.", "country": "United States", "count": 1}},
